@@ -26,7 +26,9 @@ preview in that font.
 
 Put these files at the root of a GitHub repository. The Windows build workflow
 builds NS-Spell.exe on a push or manual run. When it succeeds, download
-NS-Spell-Windows from the run's Artifacts section.
+NS-Spell-Windows from the run's Artifacts section. Extract the ZIP and run
+NS-Spell-Setup.exe to install for your Windows user. Open NS Spell from the
+Start menu. The artifact also contains the portable NS-Spell.exe.
 
 ## Prototype coverage
 
