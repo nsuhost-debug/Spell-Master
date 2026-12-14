@@ -15,7 +15,7 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Install dependencies
+      - name: Install Python dependencies
         run: python -m pip install -r requirements.txt pyinstaller
 
       - name: Run tests
@@ -34,9 +34,20 @@ jobs:
           --collect-data spellchecker
           app.py
 
-      - name: Upload Windows executable
+      - name: Install NSIS
+        run: choco install nsis --yes --no-progress
+
+      - name: Build Windows installer
+        shell: pwsh
+        run: |
+          $compiler = Join-Path ${env:ProgramFiles(x86)} 'NSIS\makensis.exe'
+          & $compiler installer.nsi
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if (!(Test-Path 'dist\NS-Spell-Setup.exe')) {
+            throw 'NS-Spell-Setup.exe was not created.'
+          }
+
+      - name: Upload Windows files
         uses: actions/upload-artifact@v4
         with:
-          name: NS-Spell-Windows
-          path: dist/NS-Spell.exe
-          if-no-files-found: error
+          name:
